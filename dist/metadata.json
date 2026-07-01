@@ -1,0 +1,338 @@
+{
+  "name": "Shader Playground",
+  "slug": "shader-playground-hero",
+  "version": 1,
+  "description": "A live, full-bleed procedural shader background \u2014 domain-warped fractal Brownian motion mixed through an iridescent fresnel palette, with the headline and CTA layered cleanly on top. The pointer subtly steers the flow.",
+  "dependencies": [],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "shader",
+    "webgl",
+    "procedural",
+    "iridescent",
+    "fbm",
+    "domain-warp",
+    "cta",
+    "premium",
+    "creative-coding",
+    "awwwards"
+  ],
+  "category": "Premium",
+  "featured": true,
+  "dateCreated": 1779580800000,
+  "poster": "/images/heroes/shader-playground-hero.png",
+  "install": {
+    "package": "@crazygl/hero-shader-playground-hero"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1100,
+    "managedHeight": true,
+    "defaultHeight": 760,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": false,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "scrollTracking": false,
+    "interactive": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Shaders, live.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "A procedural canvas you can program. Domain-warped noise, iridescent palettes, all running at sixty frames a second in your browser.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "ctaLabel",
+            "label": "CTA label",
+            "type": "text",
+            "default": "Open the playground",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "onCTAClick",
+            "label": "CTA link / handler",
+            "type": "text",
+            "default": "",
+            "showWhen": {
+              "contentType": "heading"
+            },
+            "description": "URL to navigate to when the CTA is clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>Domain-warped noise</h2><p>Multi-octave FBM, then warped through itself for the painterly look real generative artists ship.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Iridescent fresnel</h2><p>Palette mixed through a view-angle term \u2014 same trick thin-film interference uses to make oil slicks shimmer.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Shaders, live.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Palette",
+        "fields": [
+          {
+            "id": "palette",
+            "label": "Palette",
+            "type": "select",
+            "default": "iridescent",
+            "options": [
+              {
+                "label": "Iridescent (oil-slick neon)",
+                "value": "iridescent"
+              },
+              {
+                "label": "Aurora (cyan / magenta / lime)",
+                "value": "aurora"
+              },
+              {
+                "label": "Sunset (peach / coral / violet)",
+                "value": "sunset"
+              },
+              {
+                "label": "Lava (orange / red / black)",
+                "value": "lava"
+              },
+              {
+                "label": "Oil slick (deep teal / fuchsia)",
+                "value": "oil"
+              },
+              {
+                "label": "Ice (cyan / white / cobalt)",
+                "value": "ice"
+              },
+              {
+                "label": "Mono (graphite gradient)",
+                "value": "mono"
+              },
+              {
+                "label": "Galaxy (indigo / pink / gold)",
+                "value": "galaxy"
+              }
+            ],
+            "description": "Curated palettes mixed through the iridescent fresnel term."
+          }
+        ]
+      },
+      {
+        "label": "Flow",
+        "fields": [
+          {
+            "id": "flowSpeed",
+            "label": "Flow speed",
+            "type": "slider",
+            "default": 0.35,
+            "min": 0,
+            "max": 1.5,
+            "step": 0.01,
+            "description": "Time multiplier on the noise field. 0 freezes; above 1 reads as frantic."
+          },
+          {
+            "id": "fbmOctaves",
+            "label": "Detail (FBM octaves)",
+            "type": "slider",
+            "default": 6,
+            "min": 3,
+            "max": 8,
+            "step": 1,
+            "description": "Number of noise octaves stacked. Higher = finer structure, more GPU."
+          },
+          {
+            "id": "warpStrength",
+            "label": "Domain warp strength",
+            "type": "slider",
+            "default": 0.85,
+            "min": 0,
+            "max": 2.5,
+            "step": 0.01,
+            "description": "How aggressively the field warps through itself. 0 = clean FBM; the painterly look starts around 0.6."
+          },
+          {
+            "id": "pointerInfluence",
+            "label": "Pointer influence",
+            "type": "slider",
+            "default": 0.45,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "description": "How strongly the cursor pulls the flow toward itself."
+          }
+        ]
+      },
+      {
+        "label": "Look",
+        "fields": [
+          {
+            "id": "brightness",
+            "label": "Brightness",
+            "type": "slider",
+            "default": 1,
+            "min": 0.4,
+            "max": 1.8,
+            "step": 0.01
+          },
+          {
+            "id": "contrast",
+            "label": "Contrast",
+            "type": "slider",
+            "default": 1.05,
+            "min": 0.6,
+            "max": 1.8,
+            "step": 0.01
+          },
+          {
+            "id": "grain",
+            "label": "Grain",
+            "type": "slider",
+            "default": 0.05,
+            "min": 0,
+            "max": 0.2,
+            "step": 0.005,
+            "description": "Filmic noise added at the end."
+          },
+          {
+            "id": "vignette",
+            "label": "Vignette",
+            "type": "slider",
+            "default": 0.35,
+            "min": 0,
+            "max": 1,
+            "step": 0.01
+          }
+        ]
+      },
+      {
+        "label": "Overlay",
+        "fields": [
+          {
+            "id": "textColorMode",
+            "label": "Overlay text colour",
+            "type": "select",
+            "default": "auto",
+            "options": [
+              {
+                "label": "Auto (high contrast)",
+                "value": "auto"
+              },
+              {
+                "label": "White",
+                "value": "white"
+              },
+              {
+                "label": "Black",
+                "value": "black"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "textColor",
+            "label": "Custom text colour",
+            "type": "color",
+            "default": "#ffffff",
+            "showWhen": {
+              "textColorMode": "custom"
+            }
+          },
+          {
+            "id": "ctaBgColor",
+            "label": "CTA background",
+            "type": "color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "ctaTextColor",
+            "label": "CTA text colour",
+            "type": "color",
+            "default": "#0b0c10"
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Heading Font",
+            "type": "font",
+            "default": "Inherit",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
